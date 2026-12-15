@@ -1,5 +1,16 @@
----
-layout: default
----
-
-{{ content }}
+<!doctype html>
+<html lang="{{ site.lang | default: 'ko-KR' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    {% seo %}
+    <link rel="preload" as="font" type="font/woff2" href="{{ '/assets/fonts/line-seed-kr/LINESeedKR-Bd.woff2' | relative_url }}" crossorigin>
+    <link rel="preload" as="image" href="{{ '/assets/images/home-hero-poster.jpg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  </head>
+  <body class="layout-home">
+    {{ content }}
+    <script src="{{ '/assets/js/home.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  </body>
+</html>

@@ -433,44 +433,55 @@ a:focus-visible {
   margin-bottom: 28px;
 }
 
-.trajectory {
+.launch {
   position: relative;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  padding-top: 30px;
+  height: 340px;
 }
 
-.trajectory::before {
-  content: "";
+.launch__path {
   position: absolute;
-  top: 6px;
   left: 0;
-  right: 0;
-  border-top: 1.5px dashed rgba(167, 176, 207, .45);
+  top: 90px;
+  width: 100%;
+  height: 240px;
+  overflow: visible;
 }
+
+.launch__path path {
+  fill: none;
+  stroke: url(#launch-gradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trajectory { list-style: none; }
 
 .trajectory__item {
-  position: relative;
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(90px + var(--y) * 1px);
   display: grid;
-  gap: 6px;
+  gap: 4px;
+  width: max-content;
+  max-width: 230px;
   color: var(--space-text);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   word-break: keep-all;
+  transform: translate(-12px, calc(-100% - 22px));
 }
 
 .trajectory__item::before {
   content: "";
   position: absolute;
-  top: -30px;
-  left: 0;
+  left: 12px;
+  bottom: -22px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--space-deep);
-  border: 2px solid var(--space-text);
+  background: var(--space-text);
+  transform: translate(-50%, 50%);
 }
 
 .trajectory__item strong {
@@ -480,10 +491,35 @@ a:focus-visible {
 
 .trajectory__date { font-size: 13px; }
 
-.trajectory__item.is-current::before {
+.trajectory__item.is-current {
+  transform: translate(calc(-100% + 12px), calc(-100% - 26px));
+  text-align: right;
+}
+
+.trajectory__item.is-current::before,
+.trajectory__item.is-current::after {
+  left: auto;
+  right: 12px;
+  bottom: -26px;
+  width: 18px;
+  height: 18px;
   background: var(--line-green);
-  border-color: var(--line-green);
-  box-shadow: 0 0 0 6px rgba(6, 199, 85, .2);
+  transform: translate(50%, 50%);
+}
+
+.trajectory__item.is-current::before { box-shadow: 0 0 12px rgba(6, 199, 85, .7); }
+
+.trajectory__item.is-current::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  opacity: .5;
+  animation: beacon 2.6s ease-out infinite;
+}
+
+@keyframes beacon {
+  0% { transform: translate(50%, 50%) scale(1); opacity: .45; }
+  100% { transform: translate(50%, 50%) scale(2.6); opacity: 0; }
 }
 
 .trajectory__item.is-current strong { color: var(--line-green); }
@@ -549,9 +585,21 @@ a:focus-visible {
 @media (max-width: 760px) {
   .about__intro { grid-template-columns: 1fr; gap: 28px; }
   .about__photo { width: 140px; height: 140px; }
-  .trajectory { grid-template-columns: 1fr; padding-top: 0; padding-left: 30px; }
-  .trajectory::before { top: 0; bottom: 0; left: 6px; right: auto; border-top: 0; border-left: 1.5px dashed rgba(167, 176, 207, .45); }
-  .trajectory__item::before { top: 4px; left: -30px; }
+  .launch { height: auto; }
+  .launch__path { display: none; }
+  .trajectory { position: relative; display: grid; gap: 28px; padding-left: 30px; }
+  .trajectory::before { content: ""; position: absolute; top: 0; bottom: 0; left: 6px; border-left: 2px solid rgba(167, 176, 207, .3); }
+  .trajectory__item,
+  .trajectory__item.is-current { position: relative; left: auto; top: auto; max-width: none; transform: none; text-align: left; }
+  .trajectory__item::before,
+  .trajectory__item.is-current::before,
+  .trajectory__item.is-current::after { left: -30px; right: auto; top: 4px; bottom: auto; transform: none; }
+  .trajectory__item.is-current::before,
+  .trajectory__item.is-current::after { left: -33px; }
+  @keyframes beacon {
+    0% { transform: scale(1); opacity: .45; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
   .about__split { grid-template-columns: 1fr; }
   .about__inner { gap: 64px; padding: 48px 20px 72px; }
 }
@@ -571,6 +619,7 @@ a:focus-visible {
   .hero__satellite { display: none; }
   .about__stars span { animation: none; opacity: .7; }
   .hero__meteors { display: none; }
+  .trajectory__item.is-current::after { animation: none; opacity: 0; }
   .hero__horizon-glow { animation: none; stroke-opacity: .35; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

@@ -10,7 +10,8 @@ on:
 jobs:
   jekyll:
     name: Jekyll build
-    runs-on: ubuntu-latest
+    # ruby/setup-ruby has no Ruby 3.2.2 build for ubuntu-26.04 yet.
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout

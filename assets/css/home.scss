@@ -77,8 +77,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 85% 10%, rgba(42, 31, 92, .35), transparent 60%),
-    linear-gradient(180deg, rgba(6, 10, 28, .62), rgba(6, 10, 28, .7) 60%, rgba(6, 10, 28, .9));
+    linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .55) 60%, rgba(0, 0, 0, .75));
 }
 
 .hero__nav {
@@ -125,8 +124,13 @@ a:focus-visible {
   padding: 120px 24px 200px;
 }
 
+.hero__heading {
+  display: inline-block;
+  text-align: left;
+}
+
 .hero__tag {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   font-size: 18px;
@@ -143,7 +147,7 @@ a:focus-visible {
 }
 
 .hero__title {
-  margin-top: 36px;
+  margin-top: 10px;
   font-size: clamp(36px, 6.4vw, 64px);
   font-weight: 700;
   line-height: 1.2;
@@ -306,7 +310,45 @@ a:focus-visible {
   background-size: 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 420px 420px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
 }
 
+.about__stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.about__stars span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--star);
+  box-shadow: 0 0 6px 1px rgba(232, 236, 255, .8);
+  animation: twinkle 4.8s ease-in-out var(--d) infinite;
+}
+
+.about__stars span:nth-child(3n)::before,
+.about__stars span:nth-child(3n)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, rgba(232, 236, 255, .9), transparent);
+  transform: translate(-50%, -50%);
+}
+
+.about__stars span:nth-child(3n)::before { width: 18px; height: 1px; }
+.about__stars span:nth-child(3n)::after { width: 1px; height: 18px; background: linear-gradient(180deg, transparent, rgba(232, 236, 255, .9), transparent); }
+
+@keyframes twinkle {
+  0%, 100% { opacity: .25; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
 .about__inner {
+  position: relative;
   max-width: 1040px;
   margin: 0 auto;
   padding: 72px 32px 96px;
@@ -443,6 +485,7 @@ a:focus-visible {
 .contact a:hover { color: var(--line-green); }
 
 .about__footer {
+  position: relative;
   padding: 28px 32px 40px;
   text-align: center;
   color: rgba(167, 176, 207, .6);
@@ -485,5 +528,6 @@ a:focus-visible {
   .hero__brand,
   .hero__links a { transition: none; }
   .hero__satellite { display: none; }
+  .about__stars span { animation: none; opacity: .7; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

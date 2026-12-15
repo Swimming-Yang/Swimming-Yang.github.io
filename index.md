@@ -82,7 +82,7 @@ keywords:
     </div>
 
     <div class="about__block" data-reveal>
-      <h3 class="about__heading">경력</h3>
+      <h3 class="about__heading">Experience</h3>
       <ol class="trajectory">
         <li class="trajectory__item">
           <span class="trajectory__date">2018.03 – 2025.02</span>
@@ -109,7 +109,7 @@ keywords:
 
     <div class="about__block about__split" data-reveal>
       <div>
-        <h3 class="about__heading">기술</h3>
+        <h3 class="about__heading">Skills</h3>
         <dl class="skills">
           <div><dt>C# / .NET</dt><dd>WPF, MVVM, 데스크톱 UI</dd></div>
           <div><dt>임베디드</dt><dd>C/C++, MCU, 시리얼 통신</dd></div>
@@ -118,7 +118,7 @@ keywords:
         </dl>
       </div>
       <div>
-        <h3 class="about__heading">연락</h3>
+        <h3 class="about__heading">Contact</h3>
         <ul class="contact">
           <li><a href="mailto:ysw1mst@naver.com">ysw1mst@naver.com</a></li>
           <li><a href="https://github.com/Swimming-Yang" target="_blank" rel="noopener noreferrer">github.com/Swimming-Yang</a></li>

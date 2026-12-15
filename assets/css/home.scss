@@ -250,6 +250,62 @@ a:focus-visible {
 
 .hero__horizon-fill { fill: var(--space-deep); }
 
+.hero__horizon-glow {
+  fill: none;
+  stroke: var(--line-green);
+  stroke-width: 14;
+  stroke-opacity: .5;
+  filter: blur(8px);
+  animation: atmosphere 5s ease-in-out infinite;
+}
+
+@keyframes atmosphere {
+  0%, 100% { stroke-opacity: .3; }
+  50% { stroke-opacity: .85; }
+}
+
+.hero__meteors {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 36%;
+  height: 40%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__meteors span {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  animation: meteor var(--dur) linear var(--delay) infinite;
+}
+
+.hero__meteors span::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(232, 236, 255, .9));
+  box-shadow: 0 0 8px rgba(232, 236, 255, .6);
+  transform: rotate(148deg);
+  transform-origin: right center;
+}
+
+@keyframes meteor {
+  0% { opacity: 0; transform: translate(0, 0); }
+  2% { opacity: 1; }
+  11% { opacity: 0; transform: translate(-240px, 150px); }
+  100% { opacity: 0; transform: translate(-240px, 150px); }
+}
+
 .hero__horizon-orbit {
   fill: none;
   stroke: var(--line-green);
@@ -262,31 +318,6 @@ a:focus-visible {
 
 .hero__satellite { fill: var(--star); }
 .hero__satellite circle { fill: var(--line-green); }
-
-.hero__down {
-  position: absolute;
-  bottom: 48px;
-  left: 50%;
-  z-index: 2;
-  width: 64px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  border: 1.5px solid rgba(255, 255, 255, .8);
-  border-radius: 50%;
-  transform: translateX(-50%);
-}
-
-.hero__down::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-right: 2px solid var(--white);
-  border-bottom: 2px solid var(--white);
-  transform: translateY(-3px) rotate(45deg);
-}
-
-.hero__down:hover { border-color: var(--line-green); }
 
 
 /* About: deep-space section under the hero */
@@ -351,7 +382,7 @@ a:focus-visible {
   position: relative;
   max-width: 1040px;
   margin: 0 auto;
-  padding: 72px 32px 96px;
+  padding: 72px 32px 120px;
   display: grid;
   gap: 96px;
 }
@@ -484,13 +515,6 @@ a:focus-visible {
 
 .contact a:hover { color: var(--line-green); }
 
-.about__footer {
-  position: relative;
-  padding: 28px 32px 40px;
-  text-align: center;
-  color: rgba(167, 176, 207, .6);
-  font-size: 13px;
-}
 
 .js [data-reveal] {
   opacity: 0;
@@ -503,6 +527,23 @@ a:focus-visible {
   transform: none;
 }
 
+
+.site-credit {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .7);
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+
+.site-credit strong { color: var(--line-green); font-weight: 700; }
 
 @media (max-width: 760px) {
   .about__intro { grid-template-columns: 1fr; gap: 28px; }
@@ -517,7 +558,6 @@ a:focus-visible {
 @media (max-width: 640px) {
   .hero__nav { padding: 20px 20px; }
   .hero__links { gap: 18px; font-size: 14px; }
-  .hero__down { bottom: 28px; width: 52px; height: 52px; }
   .hero__satellite { display: none; }
   .hero__title-light { display: block; }
 }
@@ -529,5 +569,7 @@ a:focus-visible {
   .hero__links a { transition: none; }
   .hero__satellite { display: none; }
   .about__stars span { animation: none; opacity: .7; }
+  .hero__meteors { display: none; }
+  .hero__horizon-glow { animation: none; stroke-opacity: .35; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

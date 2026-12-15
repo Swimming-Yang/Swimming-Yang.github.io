@@ -26,8 +26,10 @@ keywords:
   </header>
 
   <div class="hero__content">
-    <p class="hero__tag"><span class="hero__tag-bracket" aria-hidden="true">[</span>Swimming's Page<span class="hero__tag-bracket" aria-hidden="true">]</span></p>
-    <h1 id="hero-title" class="hero__title"><span class="hero__title-light">안녕하세요, </span>양수영입니다</h1>
+    <div class="hero__heading">
+      <p class="hero__tag"><span class="hero__tag-bracket" aria-hidden="true">[</span>Swimming's Page<span class="hero__tag-bracket" aria-hidden="true">]</span></p>
+      <h1 id="hero-title" class="hero__title"><span class="hero__title-light">안녕하세요, </span>양수영입니다</h1>
+    </div>
     <p class="hero__study">
       요즘은
       <span class="slot">
@@ -48,8 +50,8 @@ keywords:
   </div>
 
   <svg class="hero__horizon" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="hero__horizon-fill" d="M0 280 L0 240 C 90 244 150 206 236 214 C 330 224 380 238 470 204 C 548 174 600 196 690 182 C 790 166 820 120 912 128 C 1000 136 1040 96 1110 78 C 1190 58 1220 92 1300 52 C 1360 22 1400 30 1440 8 L1440 280 Z"/>
-    <path id="orbit-path" class="hero__horizon-orbit" d="M0 218 C 90 222 150 184 236 192 C 330 202 380 216 470 182 C 548 152 600 174 690 160 C 790 144 820 98 912 106 C 1000 114 1040 74 1110 56 C 1190 36 1220 70 1300 30 C 1360 0 1400 8 1440 -14"/>
+    <path class="hero__horizon-fill" d="M0 280 C 120 280 200 268 300 262 C 400 256 440 272 540 250 C 640 228 700 240 800 216 C 900 192 940 206 1030 174 C 1110 146 1160 162 1240 124 C 1310 92 1370 98 1440 64 L1440 280 Z"/>
+    <path id="orbit-path" class="hero__horizon-orbit" d="M0 258 C 120 258 200 246 300 240 C 400 234 440 250 540 228 C 640 206 700 218 800 194 C 900 170 940 184 1030 152 C 1110 124 1160 140 1240 102 C 1310 70 1370 76 1440 42"/>
     <g class="hero__satellite">
       <rect x="-9" y="-3" width="6" height="6" rx="1"/>
       <rect x="3" y="-3" width="6" height="6" rx="1"/>
@@ -62,6 +64,7 @@ keywords:
 </section>
 
 <section class="about" id="about" aria-labelledby="about-title">
+  <div class="about__stars" aria-hidden="true"><span style="--x:8%;--y:14%;--d:0s;--s:3px"></span><span style="--x:21%;--y:46%;--d:1.6s;--s:2px"></span><span style="--x:34%;--y:9%;--d:3.1s;--s:3px"></span><span style="--x:46%;--y:62%;--d:0.8s;--s:2px"></span><span style="--x:58%;--y:24%;--d:2.4s;--s:4px"></span><span style="--x:69%;--y:71%;--d:4.0s;--s:2px"></span><span style="--x:77%;--y:12%;--d:1.1s;--s:3px"></span><span style="--x:86%;--y:40%;--d:3.6s;--s:2px"></span><span style="--x:93%;--y:78%;--d:0.4s;--s:3px"></span><span style="--x:15%;--y:84%;--d:2.8s;--s:2px"></span><span style="--x:52%;--y:90%;--d:1.9s;--s:3px"></span><span style="--x:40%;--y:33%;--d:4.6s;--s:2px"></span></div>
   <div class="about__inner">
     <div class="about__intro" data-reveal>
       <img class="about__photo" src="{{ '/assets/images/profile-swimming-yang.jpg' | relative_url }}" alt="양수영 프로필 사진" loading="lazy" width="220" height="220">

@@ -82,34 +82,45 @@ keywords:
     </div>
 
     <div class="about__block" data-reveal>
-      <h3 class="about__heading">경력</h3>
-      <ol class="trajectory">
-        <li class="trajectory__item">
+      <h3 class="about__heading">Experience</h3>
+      <div class="launch">
+        <svg class="launch__path" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="launch-gradient" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="rgba(167, 176, 207, .15)"/>
+              <stop offset="1" stop-color="#06c755"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 228 C 280 224 480 190 650 128 C 790 76 900 40 1000 18"/>
+        </svg>
+        <ol class="trajectory">
+        <li class="trajectory__item" style="--x:10;--y:225">
           <span class="trajectory__date">2018.03 – 2025.02</span>
           <strong>대전대학교 컴퓨터공학과</strong>
           <span>자료구조, 알고리즘, 객체지향, 소프트웨어 공학</span>
         </li>
-        <li class="trajectory__item">
+        <li class="trajectory__item" style="--x:38;--y:198">
           <span class="trajectory__date">2023.03 – 2025.02</span>
           <strong>AIONE Lab 학부 연구생</strong>
           <span>AI 연구실에서 실험과 구현</span>
         </li>
-        <li class="trajectory__item">
+        <li class="trajectory__item" style="--x:64;--y:132">
           <span class="trajectory__date">2025.07 – 2026.03</span>
           <strong>삼성청년SW AI아카데미 14기</strong>
           <span>알고리즘, 웹, 팀 프로젝트</span>
         </li>
-        <li class="trajectory__item is-current">
+        <li class="trajectory__item is-current" style="--x:90;--y:44">
           <span class="trajectory__date">2026.04 – 현재</span>
           <strong>솔탑</strong>
           <span>위성 분야 개발자</span>
         </li>
-      </ol>
+        </ol>
+      </div>
     </div>
 
     <div class="about__block about__split" data-reveal>
       <div>
-        <h3 class="about__heading">기술</h3>
+        <h3 class="about__heading">Skills</h3>
         <dl class="skills">
           <div><dt>C# / .NET</dt><dd>WPF, MVVM, 데스크톱 UI</dd></div>
           <div><dt>임베디드</dt><dd>C/C++, MCU, 시리얼 통신</dd></div>
@@ -118,7 +129,7 @@ keywords:
         </dl>
       </div>
       <div>
-        <h3 class="about__heading">연락</h3>
+        <h3 class="about__heading">Contact</h3>
         <ul class="contact">
           <li><a href="mailto:ysw1mst@naver.com">ysw1mst@naver.com</a></li>
           <li><a href="https://github.com/Swimming-Yang" target="_blank" rel="noopener noreferrer">github.com/Swimming-Yang</a></li>

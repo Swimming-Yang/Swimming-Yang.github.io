@@ -32,6 +32,7 @@
   --space-nebula: #2a1f5c;
   --star: #e8ecff;
   --space-text: #a7b0cf;
+  --atmosphere: #8fb8ff;
 }
 
 html { scroll-behavior: smooth; }
@@ -252,7 +253,7 @@ a:focus-visible {
 
 .hero__horizon-glow {
   fill: none;
-  stroke: var(--line-green);
+  stroke: var(--atmosphere);
   stroke-width: 14;
   stroke-opacity: .5;
   filter: blur(8px);
@@ -260,8 +261,8 @@ a:focus-visible {
 }
 
 @keyframes atmosphere {
-  0%, 100% { stroke-opacity: .3; }
-  50% { stroke-opacity: .85; }
+  0%, 100% { stroke-opacity: .25; }
+  50% { stroke-opacity: .7; }
 }
 
 .hero__meteors {
@@ -308,8 +309,8 @@ a:focus-visible {
 
 .hero__horizon-orbit {
   fill: none;
-  stroke: var(--line-green);
-  stroke-opacity: .55;
+  stroke: var(--star);
+  stroke-opacity: .45;
   stroke-width: 1.5;
   stroke-dasharray: 2 10;
   stroke-linecap: round;

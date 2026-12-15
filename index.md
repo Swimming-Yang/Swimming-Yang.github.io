@@ -56,9 +56,9 @@ keywords:
   </div>
 
   <svg class="hero__horizon" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="hero__horizon-glow" d="M900 280 C 960 280 1000 270 1052 262 C 1110 252 1142 262 1200 236 C 1258 210 1292 220 1340 178 C 1380 146 1410 142 1440 112"/>
-    <path class="hero__horizon-fill" d="M0 280 L900 280 C 960 280 1000 270 1052 262 C 1110 252 1142 262 1200 236 C 1258 210 1292 220 1340 178 C 1380 146 1410 142 1440 112 L1440 280 Z"/>
-    <path id="orbit-path" class="hero__horizon-orbit" d="M860 276 C 960 258 1000 248 1052 240 C 1110 230 1142 240 1200 214 C 1258 188 1292 198 1340 156 C 1380 124 1410 120 1440 90"/>
+    <path class="hero__horizon-glow" d="M520 280 C 760 280 900 262 1040 230 C 1160 202 1220 210 1300 168 C 1360 136 1400 118 1440 104"/>
+    <path class="hero__horizon-fill" d="M0 280 L520 280 C 760 280 900 262 1040 230 C 1160 202 1220 210 1300 168 C 1360 136 1400 118 1440 104 L1440 280 Z"/>
+    <path id="orbit-path" class="hero__horizon-orbit" d="M520 276 C 760 260 900 242 1040 210 C 1160 182 1220 190 1300 148 C 1360 116 1400 98 1440 84"/>
     <g class="hero__satellite">
       <rect x="-9" y="-3" width="6" height="6" rx="1"/>
       <rect x="3" y="-3" width="6" height="6" rx="1"/>

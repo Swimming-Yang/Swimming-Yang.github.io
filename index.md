@@ -82,7 +82,7 @@ keywords:
     </div>
 
     <div class="about__block" data-reveal>
-      <h3 class="about__heading">Experience</h3>
+      <h3 class="about__heading">Career</h3>
       <div class="launch">
         <svg class="launch__path" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>

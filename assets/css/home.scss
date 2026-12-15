@@ -435,7 +435,7 @@ a:focus-visible {
 
 .launch {
   position: relative;
-  height: 340px;
+  height: 450px;
 }
 
 .launch__path {
@@ -469,19 +469,19 @@ a:focus-visible {
   font-size: 14px;
   line-height: 1.5;
   word-break: keep-all;
-  transform: translate(-12px, calc(-100% - 22px));
+  transform: translate(-12px, 24px);
 }
 
 .trajectory__item::before {
   content: "";
   position: absolute;
   left: 12px;
-  bottom: -22px;
+  top: -24px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--space-text);
-  transform: translate(-50%, 50%);
+  transform: translate(-50%, -50%);
 }
 
 .trajectory__item strong {
@@ -498,6 +498,7 @@ a:focus-visible {
 
 .trajectory__item.is-current::before,
 .trajectory__item.is-current::after {
+  top: auto;
   left: auto;
   right: 12px;
   bottom: -26px;

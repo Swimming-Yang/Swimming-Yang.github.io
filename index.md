@@ -21,7 +21,7 @@ keywords:
     <nav class="hero__links" aria-label="주요 메뉴">
       <a href="#about">소개</a>
       <a href="https://github.com/Swimming-Yang" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://blog.naver.com/ysw1mst" target="_blank" rel="noopener noreferrer">블로그</a>
+      <a href="https://ysw1mst.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a>
     </nav>
   </header>
 
@@ -49,18 +49,24 @@ keywords:
     </p>
   </div>
 
+  <div class="hero__meteors" aria-hidden="true">
+    <span style="--top:6%;--left:78%;--delay:1s;--dur:7s"></span>
+    <span style="--top:22%;--left:96%;--delay:4.5s;--dur:9s"></span>
+    <span style="--top:0%;--left:62%;--delay:7s;--dur:11s"></span>
+  </div>
+
   <svg class="hero__horizon" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path class="hero__horizon-fill" d="M0 280 C 120 280 200 268 300 262 C 400 256 440 272 540 250 C 640 228 700 240 800 216 C 900 192 940 206 1030 174 C 1110 146 1160 162 1240 124 C 1310 92 1370 98 1440 64 L1440 280 Z"/>
-    <path id="orbit-path" class="hero__horizon-orbit" d="M0 258 C 120 258 200 246 300 240 C 400 234 440 250 540 228 C 640 206 700 218 800 194 C 900 170 940 184 1030 152 C 1110 124 1160 140 1240 102 C 1310 70 1370 76 1440 42"/>
+    <path class="hero__horizon-glow" d="M520 280 C 760 280 900 262 1040 230 C 1160 202 1220 210 1300 168 C 1360 136 1400 118 1440 104"/>
+    <path class="hero__horizon-fill" d="M0 280 L520 280 C 760 280 900 262 1040 230 C 1160 202 1220 210 1300 168 C 1360 136 1400 118 1440 104 L1440 280 Z"/>
+    <path id="orbit-path" class="hero__horizon-orbit" d="M520 276 C 760 260 900 242 1040 210 C 1160 182 1220 190 1300 148 C 1360 116 1400 98 1440 84"/>
     <g class="hero__satellite">
       <rect x="-9" y="-3" width="6" height="6" rx="1"/>
       <rect x="3" y="-3" width="6" height="6" rx="1"/>
       <circle r="3.2"/>
-      <animateMotion dur="38s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit-path"/></animateMotion>
+      <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#orbit-path"/></animateMotion>
     </g>
   </svg>
 
-  <a class="hero__down" href="#about" aria-label="소개로 내려가기"></a>
 </section>
 
 <section class="about" id="about" aria-labelledby="about-title">
@@ -116,10 +122,11 @@ keywords:
         <ul class="contact">
           <li><a href="mailto:ysw1mst@naver.com">ysw1mst@naver.com</a></li>
           <li><a href="https://github.com/Swimming-Yang" target="_blank" rel="noopener noreferrer">github.com/Swimming-Yang</a></li>
-          <li><a href="https://blog.naver.com/ysw1mst" target="_blank" rel="noopener noreferrer">blog.naver.com/ysw1mst</a></li>
+          <li><a href="https://ysw1mst.tistory.com/" target="_blank" rel="noopener noreferrer">ysw1mst.tistory.com</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <footer class="about__footer">&copy; {{ site.time | date: "%Y" }} Swimming-Yang</footer>
 </section>
+
+<footer class="site-credit">Designed by <strong>Swimming</strong> &copy; {{ site.time | date: "%Y" }}</footer>
